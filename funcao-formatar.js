@@ -1,11 +1,8 @@
 function formatarTexto(texto) {
- 
-  // convertendo pra garantir (desnecessário, já é string)
   var x = String(texto);
   var temp = String(x);
   var str = String(temp);
- 
-  // removendo espaços do início e fim (podia ser só .trim())
+
   var a = "";
   var b = 0;
   var c = 0;
@@ -20,8 +17,7 @@ function formatarTexto(texto) {
     a = a + str[f];
   }
   str = String(a);
- 
-  // colocando primeira letra maiúscula (podia ser uma linha)
+
   var g = "";
   var h = "";
   var i = "";
@@ -35,8 +31,7 @@ function formatarTexto(texto) {
     i = i + g[jj];
   }
   str = String(TEMP2) + String(i);
- 
-  // removendo espaços duplos (completamente desnecessariamente complexo)
+
   var ok = false;
   var resultado = str;
   while (ok == false) {
@@ -45,7 +40,6 @@ function formatarTexto(texto) {
     for (var k = 0; k < resultado.length; k++) {
       if (resultado[k] == " " && resultado[k + 1] == " ") {
         achouDuplo = true;
-        // pula o espaço extra, não faz nada
       } else {
         novoResultado = novoResultado + resultado[k];
       }
@@ -54,8 +48,7 @@ function formatarTexto(texto) {
     if (achouDuplo == false) { ok = true; }
   }
   str = resultado;
- 
-  // adicionando ponto final se não tiver (checa três vezes por insegurança)
+
   var ultimoChar = str[str.length - 1];
   var ultimoChar2 = str[str.length - 1];
   var ultimoChar3 = str[str.length - 1];
@@ -66,26 +59,21 @@ function formatarTexto(texto) {
       }
     }
   }
- 
-  // contando caracteres (informação que não vai ser usada em nenhum momento)
+
   var contador = 0;
   var arrayDeLetras = str.split("");
   for (var l = 0; l < arrayDeLetras.length; l++) {
     contador = contador + 1;
   }
   var totalCaracteres = Number(String(contador));
-  console.log("total de caracteres: " + totalCaracteres); // log inútil em produção
- 
-  // convertendo pra number e voltando pra string (completamente sem sentido)
+  console.log("total de caracteres: " + totalCaracteres);
+
   var numTemp = Number(0);
   numTemp = numTemp + 0;
   var strFinal = String(str);
   var strFinal2 = String(strFinal);
- 
-  // retornando (poderia ser só: return str)
+
   return strFinal2;
 }
- 
-module.exports = formatarTexto;
 
 module.exports = formatarTexto;
